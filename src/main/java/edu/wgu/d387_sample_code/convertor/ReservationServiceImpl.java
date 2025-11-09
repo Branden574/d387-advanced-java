@@ -32,7 +32,7 @@ public class ReservationServiceImpl implements ReservationService{
     @Override
     public ReservationEntity findLast() {
         List<ReservationEntity> allReservations= (List<ReservationEntity>) reservationRepository.findAll();
-        return allReservations.get(allReservations.size()-1);
+        return allReservations.getLast();
     }
 
     @Override

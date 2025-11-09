@@ -27,7 +27,7 @@ public class WelcomeResource {
 
     @GetMapping("/message")
     public String getWelcomeMessage(@RequestParam(name = "lang", defaultValue = "en") String lang) {
-        Locale locale = new Locale(lang);
+        Locale locale = Locale.of(lang);
         // return messageSource.getMessage("welcome.message", null, locale);
         ResourceBundle bundle = ResourceBundle.getBundle("messages", locale);
         return bundle.getString("welcome.message");
